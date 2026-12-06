@@ -1,0 +1,37 @@
+{
+    "classes": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Consolidation",
+        "Edema",
+        "Effusion",
+        "Emphysema",
+        "Fibrosis",
+        "Hernia",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pleural_Thickening",
+        "Pneumonia",
+        "Pneumothorax",
+        "No Finding"
+    ],
+    "label_columns": [
+        "label_Atelectasis",
+        "label_Cardiomegaly",
+        "label_Consolidation",
+        "label_Edema",
+        "label_Effusion",
+        "label_Emphysema",
+        "label_Fibrosis",
+        "label_Hernia",
+        "label_Infiltration",
+        "label_Mass",
+        "label_Nodule",
+        "label_Pleural_Thickening",
+        "label_Pneumonia",
+        "label_Pneumothorax",
+        "label_No Finding"
+    ],
+    "num_classes": 15
+}
