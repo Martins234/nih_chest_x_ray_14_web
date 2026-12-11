@@ -543,18 +543,21 @@ def process_one_image(
 
     )
 
+    # Store all findings above the selected threshold.
+    detected_probabilities = {
+        class_names[i]: round(float(probabilities[i] * 100), 2)
+        for i in positive_indices
+    }
+    
     return {
-
         "Image": image_name,
-
         "Status": "Processed successfully",
-
         "Detected findings": detected_text,
-
         "Top finding": class_names[top_index],
-
-        "Top probability (%)": round(float(probabilities[top_index] * 100), 2),
-
+        "Top probability (%)": round(
+            float(probabilities[top_index] * 100), 2
+        ),
+        "Detected probabilities": detected_probabilities,
     }
 
 # ============================================================
@@ -733,18 +736,55 @@ if uploaded_files:
 
             st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
-            csv_data = summary_df.to_csv(index=False).encode("utf-8")
+            # Generate formatted TXT batch report.
 
+            txt_lines = []
+            
+            txt_lines.append("=" * 75)
+            txt_lines.append("CHEST X-RAY MULTI-LABEL CLASSIFICATION - BATCH RESULTS")
+            txt_lines.append("=" * 75)
+            txt_lines.append("")
+            
+            for index, row in summary_df.iterrows():
+            
+                txt_lines.append(f"IMAGE {index + 1}: {row['Image']}")
+                txt_lines.append("-" * 75)
+            
+                txt_lines.append(f"Status: {row['Status']}")
+            
+                if row["Status"] == "Processed successfully":
+            
+                    txt_lines.append("")
+                    txt_lines.append("DETECTED FINDINGS AND PROBABILITIES:")
+            
+                    detected_probabilities = row["Detected probabilities"]
+            
+                    if detected_probabilities:
+            
+                        for finding, probability in detected_probabilities.items():
+            
+                            txt_lines.append(
+                                f"  {finding}: {probability:.2f}%"
+                            )
+            
+                    else:
+            
+                        txt_lines.append(
+                            "  No finding reached the selected classification threshold."
+                        )
+                                            
+                txt_lines.append("")
+                txt_lines.append("=" * 75)
+                txt_lines.append("")
+            
+            # Convert report into downloadable TXT data.
+            txt_data = "\n".join(txt_lines).encode("utf-8")
+            
             st.download_button(
-
-                "Download batch summary (CSV)",
-
-                data=csv_data,
-
-                file_name="chest_xray_batch_results.csv",
-
-                mime="text/csv",
-
+                "Download batch summary (TXT)",
+                data=txt_data,
+                file_name="chest_xray_batch_results.txt",
+                mime="text/plain",
             )
 
 else:
